@@ -4,7 +4,7 @@
 **Live demo:** https://lexlee-ai.github.io/pawspark/  
 **Notebook:** https://www.kaggle.com/code/ijokok/pawspark-ai-fur-good  
 **Repo:** https://github.com/LexLee-AI/pawspark  
-**Demo video:** https://youtu.be/PAWSPARK_VIDEO_PLACEHOLDER
+**Demo video:** https://github.com/LexLee-AI/pawspark/blob/main/video/pawspark-demo.mp4
 
 ## The problem
 

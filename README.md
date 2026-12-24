@@ -1,6 +1,7 @@
 # PawSpark — one photo, a second chance
 
 **Live demo:** https://lexlee-ai.github.io/pawspark/  
+**Demo video:** [2:55 walkthrough](video/pawspark-demo.mp4)  
 **Kaggle competition:** [PetFinder.my — AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good)  
 **Track:** main + Budget Deployment Award (near-zero inference/hosting cost, browser ONNX, static hosting)
 
