@@ -1,6 +1,6 @@
 # PawSpark — one photo, a second chance
 
-**Live demo:** https://ijok86037-cyber.github.io/pawspark/  
+**Live demo:** https://lexlee-ai.github.io/pawspark/  
 **Kaggle competition:** [PetFinder.my — AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good)  
 **Track:** main + Budget Deployment Award (near-zero inference/hosting cost, browser ONNX, static hosting)
 
@@ -65,7 +65,7 @@ The browser MLP is a deployable compromise, not the best model. Offline class-0 
 No build step, no Node required to view:
 
 ```bash
-git clone https://github.com/ijok86037-cyber/pawspark.git
+git clone https://github.com/LexLee-AI/pawspark.git
 cd pawspark
 python3 -m http.server 8000
 # open http://localhost:8000

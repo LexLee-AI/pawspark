@@ -1,9 +1,9 @@
 # PawSpark — one photo, a second chance
 
 **Team:** Lex Lee (solo) · **Track:** main + Budget Deployment Award  
-**Live demo:** https://ijok86037-cyber.github.io/pawspark/  
+**Live demo:** https://lexlee-ai.github.io/pawspark/  
 **Notebook:** https://www.kaggle.com/code/ijokok/pawspark-ai-fur-good  
-**Repo:** https://github.com/ijok86037-cyber/pawspark  
+**Repo:** https://github.com/LexLee-AI/pawspark  
 **Demo video:** https://youtu.be/PAWSPARK_VIDEO_PLACEHOLDER
 
 ## The problem

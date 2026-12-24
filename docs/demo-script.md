@@ -50,8 +50,8 @@ Because inference runs on the visitor's device and hosting is static, one thousa
 
 ## Assets and production notes
 
-- Live demo: https://ijok86037-cyber.github.io/pawspark/
-- Repo: https://github.com/ijok86037-cyber/pawspark
+- Live demo: https://lexlee-ai.github.io/pawspark/
+- Repo: https://github.com/LexLee-AI/pawspark
 - Notebook: https://www.kaggle.com/code/ijokok/pawspark-ai-fur-good
 - All sample photos come from the public PawPularity train split and are credited in the README.
 - Recorded with Playwright Chromium at 1920×1080 from the local static build; narration generated from the script above; final cut 1920×1080 H.264/AAC MP4, ≤ 3:00.
