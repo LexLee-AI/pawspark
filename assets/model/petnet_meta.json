@@ -1,0 +1,177 @@
+{
+ "model": "DeIT-Tiny frozen CLS + ridge score head (alpha=1000, embedding-only) + 12-flag MLP head",
+ "input": "pixel_values [1,3,224,224] float32, center-crop 224, ImageNet mean/std",
+ "outputs": {
+  "score": "[1] 0-100",
+  "flags": "[1,12] sigmoid probabilities",
+  "flag_order": [
+   "Subject Focus",
+   "Eyes",
+   "Face",
+   "Near",
+   "Action",
+   "Accessory",
+   "Group",
+   "Collage",
+   "Human",
+   "Occlusion",
+   "Info",
+   "Blur"
+  ]
+ },
+ "flag_cv": {
+  "macro_auc": 0.8446,
+  "per_flag_auc": {
+   "Subject Focus": 0.8567,
+   "Eyes": 0.7822,
+   "Face": 0.8416,
+   "Near": 0.9205,
+   "Action": 0.5439,
+   "Accessory": 0.8238,
+   "Group": 0.8774,
+   "Collage": 0.9699,
+   "Human": 0.9384,
+   "Occlusion": 0.9271,
+   "Info": 0.9271,
+   "Blur": 0.7266
+  },
+  "per_flag_f1@0.5": {
+   "Subject Focus": 0.0,
+   "Eyes": 0.8786,
+   "Face": 0.9497,
+   "Near": 0.9498,
+   "Action": 0.0,
+   "Accessory": 0.2421,
+   "Group": 0.5025,
+   "Collage": 0.7256,
+   "Human": 0.7508,
+   "Occlusion": 0.6907,
+   "Info": 0.6117,
+   "Blur": 0.0384
+  },
+  "best_epochs": [
+   9,
+   7,
+   10,
+   8,
+   7
+  ]
+ },
+ "ridge_cv": {
+  "alpha": 1000,
+  "metrics": {
+   "rmse": 18.710906466762555,
+   "mae": 13.87002854843176,
+   "r2": 0.17427234316392048
+  },
+  "rmse_by_alpha": {
+   "0.1": 18.7862,
+   "1": 18.7861,
+   "10": 18.7844,
+   "100": 18.77,
+   "300": 18.7466,
+   "1000": 18.7109,
+   "3000": 18.7178
+  }
+ },
+ "full_fit_epochs": 8,
+ "size_mb": 0.1,
+ "sample_checks": [
+  {
+   "id": "e14a2b3505c036b96f80133889505d7b",
+   "true": 89,
+   "torch_score": 40.2665,
+   "onnx_score": 40.2664,
+   "score_diff": 2.288818359375e-05,
+   "flag_max_diff": 2.115964889526367e-06,
+   "onnx_flags": [
+    0.016,
+    0.929,
+    0.975,
+    0.895,
+    0.021,
+    0.05,
+    0.405,
+    0.76,
+    0.121,
+    0.423,
+    0.592,
+    0.059
+   ],
+   "top_flag": "Face"
+  },
+  {
+   "id": "4b22a815aecff494a98e915b3ffbed2f",
+   "true": 100,
+   "torch_score": 58.9369,
+   "onnx_score": 58.9369,
+   "score_diff": 3.814697265625e-06,
+   "flag_max_diff": 1.1622905731201172e-06,
+   "onnx_flags": [
+    0.014,
+    0.902,
+    0.977,
+    0.919,
+    0.013,
+    0.285,
+    0.095,
+    0.088,
+    0.047,
+    0.367,
+    0.359,
+    0.05
+   ],
+   "top_flag": "Face"
+  },
+  {
+   "id": "03bf614bc238fdac0d612cdd149b14fa",
+   "true": 54,
+   "torch_score": 39.3179,
+   "onnx_score": 39.3179,
+   "score_diff": 0.0,
+   "flag_max_diff": 4.76837158203125e-07,
+   "onnx_flags": [
+    0.018,
+    0.955,
+    0.982,
+    0.891,
+    0.026,
+    0.222,
+    0.111,
+    0.563,
+    0.256,
+    0.747,
+    0.627,
+    0.035
+   ],
+   "top_flag": "Face"
+  },
+  {
+   "id": "eabd6d70802942f789961c14c64de571",
+   "true": 15,
+   "torch_score": 33.2216,
+   "onnx_score": 33.2216,
+   "score_diff": 1.1444091796875e-05,
+   "flag_max_diff": 5.960464477539062e-07,
+   "onnx_flags": [
+    0.016,
+    0.85,
+    0.941,
+    0.339,
+    0.033,
+    0.16,
+    0.157,
+    0.855,
+    0.282,
+    0.319,
+    0.916,
+    0.088
+   ],
+   "top_flag": "Face"
+  }
+ ],
+ "random_parity": {
+  "score_diff": 0.0,
+  "flag_max_diff": 1.1920928955078125e-07
+ }
+}

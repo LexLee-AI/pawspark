@@ -1,0 +1,38 @@
+{
+ "macro_auc": 0.8446,
+ "per_flag_auc": {
+  "Subject Focus": 0.8567,
+  "Eyes": 0.7822,
+  "Face": 0.8416,
+  "Near": 0.9205,
+  "Action": 0.5439,
+  "Accessory": 0.8238,
+  "Group": 0.8774,
+  "Collage": 0.9699,
+  "Human": 0.9384,
+  "Occlusion": 0.9271,
+  "Info": 0.9271,
+  "Blur": 0.7266
+ },
+ "per_flag_f1@0.5": {
+  "Subject Focus": 0.0,
+  "Eyes": 0.8786,
+  "Face": 0.9497,
+  "Near": 0.9498,
+  "Action": 0.0,
+  "Accessory": 0.2421,
+  "Group": 0.5025,
+  "Collage": 0.7256,
+  "Human": 0.7508,
+  "Occlusion": 0.6907,
+  "Info": 0.6117,
+  "Blur": 0.0384
+ },
+ "best_epochs": [
+  9,
+  7,
+  10,
+  8,
+  7
+ ]
+}

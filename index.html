@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PawSpark — One photo. A second chance.</title>
+  <meta name="description" content="PawSpark turns everyday pet photos into rescue funds with real, browser-side ML. A PetFinder.my AI Fur Good hackathon entry." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23102a2a'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css?v=12" />
+  <script src="assets/vendor/ort.min.js?v=12" defer></script>
+  <script src="assets/app.js?v=12" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="PawSpark home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="38" height="38"><circle cx="24" cy="24" r="23" fill="#102a2a"/><path d="M24 35c-5.5 0-10-3.2-10-7.6 0-2.7 2-4.4 4.4-4.4 1.9 0 3.5 1 5.6 1s3.7-1 5.6-1c2.4 0 4.4 1.7 4.4 4.4C34 31.8 29.5 35 24 35Z" fill="#ffc857"/><circle cx="13.8" cy="19.4" r="3.2" fill="#ffc857"/><circle cx="20.5" cy="13.2" r="3.2" fill="#ffc857"/><circle cx="27.5" cy="13.2" r="3.2" fill="#ffc857"/><circle cx="34.2" cy="19.4" r="3.2" fill="#ffc857"/><path d="M36 8.5l1.2 2.6 2.6 1.2-2.6 1.2L36 16.1l-1.2-2.6-2.6-1.2 2.6-1.2L36 8.5Z" fill="#fff7ee"/></svg>
+      </span>
+      <span>Paw<em>Spark</em></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#studio">Photo Studio</a>
+      <a href="#shelter">Shelter Triage</a>
+      <a href="#impact">Impact</a>
+      <a href="#model">Model</a>
+      <a class="nav-gh" href="https://github.com/ijok86037-cyber/pawspark" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <a class="btn btn-ink btn-small" href="#studio">Try it free</a>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero wrap" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> PetFinder.my · AI Fur Good 2027 entry</div>
+        <h1>One photo.<br><span>Two meals.</span><br>A second chance.</h1>
+        <p class="hero-lede">Upload a rescue pet's photo. PawSpark runs a real vision model <strong>in your browser</strong>, gives you a PawPularity score and photo tips, then turns the result into a shareable card and a shelter pledge.</p>
+        <div class="hero-actions">
+          <a class="btn btn-coral" href="#studio">Analyze a pet photo</a>
+          <button class="btn btn-ghost" type="button" data-sample="03bf614bc238fdac0d612cdd149b14fa">Try a sample →</button>
+        </div>
+        <ul class="trust-row" aria-label="Key facts">
+          <li><strong>0</strong> server inference</li>
+          <li><strong>9,912</strong> photos trained</li>
+          <li><strong>100%</strong> local image processing</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <article class="hero-card">
+          <div class="hero-card-photo">
+            <img src="assets/samples/03bf614bc238fdac0d612cdd149b14fa.jpg" alt="A rescued puppy named Piggy sitting on a tiled floor" />
+            <span class="score-pill"><span>54</span> PawPularity</span>
+          </div>
+          <div class="hero-card-body">
+            <div>
+              <p class="tiny-label">Adoptable · SPCA Selangor</p>
+              <h3>Piggy</h3>
+            </div>
+            <div class="card-spark" aria-hidden="true">✦</div>
+          </div>
+          <p class="hero-card-quote">“My photo is worth <strong>$13.50</strong> for the shelter.”</p>
+          <div class="card-meta"><span>PawPledge · $0.25/point</span><span>model runs here</span></div>
+        </article>
+        <div class="float-note float-note-a">Runs on ONNX Runtime Web <span>→</span></div>
+        <div class="float-note float-note-b">No photo leaves your device <span>🔒</span></div>
+      </div>
+    </section>
+
+    <!-- STUDIO -->
+    <section class="section wrap" id="studio">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">01 · Photo Studio</p>
+          <h2>What does your pet's photo say?</h2>
+        </div>
+        <p class="section-note">The same frozen DeIT-Tiny backbone + linear score head + 12-flag head from our <a href="#model">validated notebook</a>. CPU-friendly, tiny, and private.</p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="panel upload-panel">
+          <div class="panel-top">
+            <h3>Upload a photo</h3>
+            <span class="chip">JPG / PNG / WebP</span>
+          </div>
+          <label class="dropzone" id="dropzone" for="photoInput">
+            <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" />
+            <span class="drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="52" height="52"><rect x="7" y="12" width="50" height="40" rx="9" fill="#e7f4ea"/><circle cx="21" cy="25" r="4" fill="#ffc857"/><path d="M12 43l12-11 8 7 7-6 13 12H12Z" fill="#58b37a"/><path d="M32 8v16m0-16-6 6m6-6 6 6" stroke="#102a2a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="drop-title">Drop a pet photo here, or <u>browse</u></span>
+            <span class="drop-sub">Up to 12 MB. Processed locally — never uploaded.</span>
+          </label>
+          <div class="samples">
+            <span class="samples-label">Or try a real rescue photo:</span>
+            <div class="sample-row">
+              <button class="sample-btn" type="button" data-sample="03bf614bc238fdac0d612cdd149b14fa">Piggy</button>
+              <button class="sample-btn" type="button" data-sample="4b22a815aecff494a98e915b3ffbed2f">Max</button>
+              <button class="sample-btn" type="button" data-sample="e14a2b3505c036b96f80133889505d7b">Chelsea</button>
+              <button class="sample-btn" type="button" data-sample="eabd6d70802942f789961c14c64de571">Collage</button>
+            </div>
+          </div>
+          <div class="privacy-note">
+            <span aria-hidden="true">🛡️</span>
+            <p><strong>Privacy by architecture.</strong> Your image is resized in a canvas and read by a WebAssembly model on this page. There is no upload endpoint.</p>
+          </div>
+          <div class="upload-status" id="uploadStatus" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="panel result-panel" id="resultPanel" aria-live="polite">
+          <div class="result-empty" id="resultEmpty">
+            <span class="sparkle" aria-hidden="true">✦</span>
+            <h3>Your photo report will appear here</h3>
+            <p>Upload a photo or pick a sample. The model returns an estimated <strong>PawPularity score</strong>, a flag-by-flag photo audit, and 3 things to try next.</p>
+          </div>
+          <div class="result-loading" id="resultLoading" hidden>
+            <div class="loader" aria-hidden="true"></div>
+            <p><strong>Looking closely…</strong><br><span id="loadingDetail">Loading the browser model (first run only)</span></p>
+          </div>
+          <div class="result-body" id="resultBody" hidden>
+            <div class="result-preview">
+              <img id="resultImage" alt="Uploaded pet preview" />
+              <div class="result-score">
+                <span class="small-cap">Estimated PawPularity</span>
+                <div class="score-line"><strong id="scoreValue">—</strong><span>/ 100</span></div>
+                <p id="scoreBand" class="score-band"></p>
+                <div class="score-scale" aria-hidden="true"><span id="scoreMarker"></span></div>
+              </div>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-coral btn-small" id="makeCardBtn" type="button">Create the Pet Card →</button>
+              <button class="btn btn-ghost btn-small" id="resetPhotoBtn" type="button">Another photo</button>
+            </div>
+            <div class="flag-summary">
+              <div class="mini-heading"><span>Photo audit</span><span id="flagsGoodCount" class="muted"></span></div>
+              <div class="flags" id="flagsGrid"></div>
+            </div>
+            <div class="tips">
+              <div class="mini-heading"><span>What to try next</span><span class="muted">from the 12 flags</span></div>
+              <ol id="tipsList" class="tips-list"></ol>
+            </div>
+            <p class="result-caveat">A relative photo-quality signal, not a guarantee of adoption. Individual estimates carry ~±19 RMSE; see <a href="#model">model limits</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PET CARD + PLEDGE -->
+    <section class="section section-tinted" id="card">
+      <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">02 · Pet Card + PawPledge</p>
+          <h2>Turn the score into a story — and a pledge.</h2>
+        </div>
+        <p class="section-note">Every pledge is 90% shelter / 10% estimated payment processing. PawSpark takes <strong>$0</strong> from pledges; the platform is funded by the optional Forever Card.</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="pet-card-preview" id="petCard">
+          <div class="pet-card-top">
+            <span class="card-kicker">PAWSPARK PET CARD</span>
+            <span class="card-spark">✦</span>
+          </div>
+          <div class="pet-card-photo">
+            <img id="cardPhoto" src="assets/samples/03bf614bc238fdac0d612cdd149b14fa.jpg" alt="Pet card photo" />
+          </div>
+          <div class="pet-card-bottom">
+            <div>
+              <p class="tiny-label" id="cardShelterLabel">Raising for SPCA Selangor</p>
+              <h3 id="cardName">Piggy</h3>
+            </div>
+            <div class="card-score"><span id="cardScore">54</span><small>PawPularity</small></div>
+          </div>
+          <p class="card-message" id="cardMessage">I’m sparking $13.50 for rescue pets. 🌟</p>
+          <div class="pet-card-footer"><span>One photo can be a second chance.</span><span id="cardRateLabel">$0.25 / point</span></div>
+        </div>
+
+        <div class="card-controls">
+          <div class="panel">
+            <div class="panel-top"><h3>Make it yours</h3><span class="chip">live preview</span></div>
+            <div class="field-grid">
+              <label class="field">
+                <span>Pet name</span>
+                <input id="petNameInput" type="text" maxlength="18" placeholder="e.g. Piggy" value="Piggy" />
+              </label>
+              <label class="field">
+                <span>Shelter</span>
+                <select id="shelterInput">
+                  <option>SPCA Selangor</option>
+                  <option>PAWS Malaysia</option>
+                  <option>Second Chance Animal Society</option>
+                  <option>My local rescue (demo)</option>
+                </select>
+              </label>
+            </div>
+            <div class="pledge-box">
+              <div class="mini-heading"><span>PawPledge</span><span id="pledgeMath" class="muted">score × rate</span></div>
+              <div class="rate-row" role="group" aria-label="Pledge per point">
+                <button class="rate-btn" type="button" data-rate="0.10">$0.10 / pt</button>
+                <button class="rate-btn active" type="button" data-rate="0.25">$0.25 / pt</button>
+                <button class="rate-btn" type="button" data-rate="0.50">$0.50 / pt</button>
+              </div>
+              <div class="pledge-total"><span>Your pledge</span><strong id="pledgeAmount">$0.00</strong></div>
+              <p class="fee-line" id="pledgeFeeLine">—</p>
+              <button class="btn btn-coral full" id="pledgeBtn" type="button">Pay the pledge (demo) →</button>
+              <p class="demo-note">Demo checkout — no real charge. Production path: Stripe Payment Links + webhook receipt.</p>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-ink btn-small" id="downloadCardBtn" type="button">Download card PNG</button>
+              <button class="btn btn-ghost btn-small" id="copyCardBtn" type="button">Copy challenge link</button>
+            </div>
+          </div>
+
+          <div class="panel premium-panel">
+            <div class="premium-badge">OPTIONAL · $4.99</div>
+            <h3>Forever Card</h3>
+            <p>High-res card, 3 caption options, and a printable photo tip sheet. <strong>80%</strong> goes to the selected rescue; 10% platform, 10% payment processing.</p>
+            <button class="btn btn-sun full" id="premiumBtn" type="button">Get the Forever Card →</button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- SHELTER TRIAGE -->
+    <section class="section wrap" id="shelter">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">03 · Shelter Triage</p>
+          <h2>Which pet needs the spotlight first?</h2>
+        </div>
+        <p class="section-note">A second, browser-side model estimates Adoption Speed from a pet's profile. Lower speed = sooner adoption; a high “long-stay” probability means the pet should get the next boost.</p>
+      </div>
+
+      <div class="triage-grid">
+        <form class="panel triage-form" id="triageForm">
+          <div class="panel-top"><h3>Pet profile</h3><span class="chip">runs locally</span></div>
+          <div class="field-grid three">
+            <label class="field"><span>Species</span><select name="Type"><option value="1">Dog</option><option value="2">Cat</option></select></label>
+            <label class="field"><span>Age (months)</span><input name="Age" type="number" min="0" max="240" value="8" required /></label>
+            <label class="field"><span>Gender</span><select name="Gender"><option value="1">Male</option><option value="2">Female</option><option value="3">Mixed</option></select></label>
+            <label class="field"><span>Adoption fee</span><input name="Fee" type="number" min="0" max="2000" value="50" required /></label>
+            <label class="field"><span>Photo count</span><input name="PhotoAmt" type="number" min="0" max="50" value="3" required /></label>
+            <label class="field"><span>Video count</span><input name="VideoAmt" type="number" min="0" max="10" value="0" required /></label>
+            <label class="field"><span>Size when grown</span><select name="MaturitySize"><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></label>
+            <label class="field"><span>Fur length</span><select name="FurLength"><option value="1" selected>Short</option><option value="2">Medium</option><option value="3">Long</option></select></label>
+            <label class="field"><span>State</span><select name="State"><option value="41326" selected>Selangor</option><option value="41401">Kuala Lumpur</option><option value="41327">Pulau Pinang</option><option value="41336">Johor</option><option value="41330">Perak</option><option value="41345">Sabah</option><option value="41342">Sarawak</option><option value="41324">Melaka</option><option value="41325">Kedah</option><option value="41367">Kelantan</option><option value="41332">Negeri Sembilan</option><option value="41335">Pahang</option><option value="41380">Perlis</option><option value="41415">Labuan</option><option value="41361">Terengganu</option></select></label>
+            <label class="field"><span>Vaccinated</span><select name="Vaccinated"><option value="1">Yes</option><option value="2" selected>No</option><option value="3">Not sure</option></select></label>
+            <label class="field"><span>Dewormed</span><select name="Dewormed"><option value="1">Yes</option><option value="2" selected>No</option><option value="3">Not sure</option></select></label>
+            <label class="field"><span>Sterilized</span><select name="Sterilized"><option value="1">Yes</option><option value="2" selected>No</option><option value="3">Not sure</option></select></label>
+            <label class="field"><span>Health</span><select name="Health"><option value="1" selected>Healthy</option><option value="2">Minor injury</option><option value="3">Serious injury</option></select></label>
+            <label class="field"><span>Quantity</span><input name="Quantity" type="number" min="1" max="20" value="1" required /></label>
+          </div>
+          <label class="field full"><span>Description (optional)</span><textarea name="Description" rows="2" maxlength="1200" placeholder="A short, warm description helps a pet seem real…">Playful, curious, loves people and treats.</textarea></label>
+          <div class="check-line"><label><input type="checkbox" name="has_name" checked /> This pet has a name</label></div>
+          <div class="triage-actions">
+            <button class="btn btn-coral" type="submit">Predict adoption risk →</button>
+            <button class="btn btn-ghost btn-small" type="button" id="triageSampleBtn">Use an urgent sample</button>
+          </div>
+          <p class="demo-note">Model is trained on 14,993 PetFinder.my profiles. It is a prioritisation aid, not a prediction about any individual adopter.</p>
+        </form>
+
+        <div class="panel triage-result" id="triageResult" aria-live="polite">
+          <div class="result-empty">
+            <span class="sparkle" aria-hidden="true">✦</span>
+            <h3>Risk triage appears here</h3>
+            <p>Fill in a profile (or use the urgent sample). We'll show the predicted adoption-speed class, expected days, and who should get the next PawSpark boost.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section class="section section-ink" id="impact">
+      <div class="wrap">
+        <div class="section-head light">
+          <div>
+            <p class="eyebrow">04 · Impact & unit economics</p>
+            <h2>Cheap enough that the animals keep more.</h2>
+          </div>
+          <p class="section-note">Static hosting + browser inference means marginal cost per photo is approximately zero. The money question is conversion, not compute.</p>
+        </div>
+
+        <div class="impact-grid">
+          <div class="impact-card">
+            <p class="tiny-label">Who pays</p>
+            <div class="impact-list">
+              <div><span class="imp-num">01</span><div><strong>Pet owners</strong><p>Optional $4.99 Forever Card; 80% to the chosen rescue.</p></div></div>
+              <div><span class="imp-num">02</span><div><strong>Friends & family</strong><p>PawPledge — a per-point promise after seeing the pet's score; 90% to rescue.</p></div></div>
+              <div><span class="imp-num">03</span><div><strong>Local pet businesses</strong><p>Neighborhood sponsor matches a challenge pool; logo + campaign report.</p></div></div>
+            </div>
+          </div>
+
+          <div class="impact-card calculator">
+            <div class="calc-head">
+              <div><p class="tiny-label">Monthly active users</p><div class="calc-number" id="mauValue">1,000</div></div>
+              <input id="mauSlider" type="range" min="100" max="20000" step="100" value="1000" aria-label="Monthly active users" />
+            </div>
+            <div class="calc-results">
+              <div><span>Monthly hosting + inference</span><strong id="costValue">$0.10</strong></div>
+              <div><span>Expected funds to rescues</span><strong id="raisedValue">$226</strong></div>
+              <div><span>Cost as share of funds</span><strong id="ratioValue">0.04%</strong></div>
+            </div>
+            <p class="demo-note">Conservative assumptions: 2% Forever Card conversion × $4.99 × 80%; 2% PawPledge participation × $7 avg × 90%; $20 sponsor match per 1,000 users; $0.10 hosting per 1,000 users. Adjust in the writeup.</p>
+          </div>
+
+          <div class="impact-card ledger-card">
+            <div class="panel-top"><p class="tiny-label">Demo ledger</p><button class="link-btn" id="clearLedgerBtn" type="button">Reset</button></div>
+            <div class="ledger-total"><span>Raised in this demo</span><strong id="ledgerTotal">$0.00</strong></div>
+            <ul class="ledger-list" id="ledgerList"><li class="muted">No demo pledges yet. Try the Pet Card flow.</li></ul>
+            <p class="demo-note">Simulated only. A production deployment would create a Stripe PaymentIntent, store an idempotency key, and email a receipt; payouts to verified rescues would be monthly with a public ledger.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODEL & TRUST -->
+    <section class="section wrap" id="model">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">05 · Model card & trust</p>
+          <h2>Small models, honest numbers.</h2>
+        </div>
+        <p class="section-note">This is the same evaluation you'll find in the public Kaggle notebook. We report baselines, cross-validation, error analysis, and limits — including what does <em>not</em> work well.</p>
+      </div>
+
+      <div class="model-grid">
+        <div class="metric-card">
+          <p class="tiny-label">PawPularity · 5-fold CV · n=9,912</p>
+          <div class="metric-big"><span>18.71</span><small>RMSE</small></div>
+          <p><strong>Constant baseline:</strong> 20.59 RMSE. <strong>R²:</strong> 0.174. <strong>MAE:</strong> 13.87. Embedding-only ridge: 18.71; +12 ground-truth flags: 18.709. The browser score head is embedding-only; flags are used offline for the +flags ablation.</p>
+          <div class="mini-bars" aria-label="RMSE comparison">
+            <div><span>Constant mean</span><i style="--w:100%"></i><b>20.59</b></div>
+            <div><span>PawSpark ridge</span><i style="--w:90.9%;--c:#ff6b5e"></i><b>18.71</b></div>
+          </div>
+          <p class="metric-hint">Lower is better. A modest signal: the model is useful for photo coaching and aggregate patterns, not as a verdict on a pet.</p>
+        </div>
+
+        <div class="metric-card">
+          <p class="tiny-label">12 photo flags · 5-fold CV</p>
+          <div class="metric-big"><span id="flagAuc">0.845</span><small>macro AUC</small></div>
+          <p>Eyes, face, focus, blur and clutter are predicted from the same frozen DeIT embedding with a small MLP head. The product turns these probabilities into <strong>plain-language photo tips</strong>.</p>
+          <div class="flag-mini" id="modelFlagChips" aria-hidden="true">
+            <span>Eyes</span><span>Face</span><span>Focus</span><span>Near</span><span>Blur</span><span>Occlusion</span>
+          </div>
+          <p class="metric-hint">Flag probabilities are used softly; we never tell a rescuer their pet is “bad”.</p>
+        </div>
+
+        <div class="metric-card">
+          <p class="tiny-label">Adoption Speed · 5-fold CV · n=14,993</p>
+          <div class="metric-big"><span>43.3</span><small>% accuracy</small></div>
+          <p><strong>Offline HGB:</strong> QWK 0.372 (tabular); 0.388 with text SVD; macro-F1 0.344. <strong>Majority baseline:</strong> 28.0%.</p>
+          <p><strong>Browser MLP (49 features):</strong> accuracy <span id="mlpAcc">38.6</span>%, QWK <span id="mlpQwk">0.287</span>, macro-F1 0.291. It is the compact model actually running in Shelter Triage.</p>
+          <p class="metric-hint">Class 0 (within 7 days) is rare and hard; classes 1–4 are more distinguishable. The browser MLP is a deployable approximation, not the best possible model.</p>
+        </div>
+
+        <div class="metric-card warn">
+          <p class="tiny-label">Honest error analysis</p>
+          <h3>What the score gets wrong</h3>
+          <ul class="check-list">
+            <li><strong>Shrinkage at the extremes:</strong> true 0–19 photos are over-predicted by +23 on average; true 80–100 photos are under-predicted by −45. The model regresses toward the mean.</li>
+            <li><strong>RMSE by band:</strong> 10–12 in the middle (20–59), rising to 26–46 at the tails.</li>
+            <li><strong>Adoption Speed class 0 recall:</strong> only 4.6% in the offline HGB baseline — the model almost never identifies “within 7 days”. We show probabilities, not just the argmax, and use it for triage only.</li>
+            <li><strong>Weak flag heads:</strong> Action AUC is 0.54 (near random) and Blur 0.73; rare positive flags (Subject Focus, Action) get F1 0.0 at 0.5 threshold. We treat flags as soft hints, not facts.</li>
+            <li><strong>Dataset context:</strong> Malaysian PetFinder.my listings from 2019–2021; not a universal or medical model.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="how-panel">
+        <div class="how-copy">
+          <p class="eyebrow">How it runs</p>
+          <h3>One photo → one offline neural pass.</h3>
+          <p><strong>DeIT-Tiny</strong> (22M params, frozen) extracts a 192-d embedding. A ridge score head predicts PawPularity; a 2-layer MLP head predicts 12 photo flags. Both are exported into a single ONNX graph and executed with ONNX Runtime Web on CPU/WASM. No server, no queue, no API bill.</p>
+          <div class="tag-row"><span>ONNX Runtime Web</span><span>WASM CPU</span><span>~22 MB model</span><span>cached after first load</span></div>
+        </div>
+        <div class="how-diagram" aria-label="PawSpark model flow diagram">
+          <div class="flow-node">📷 photo</div><span>→</span>
+          <div class="flow-node accent">DeIT-Tiny<br><small>frozen</small></div><span>→</span>
+          <div class="flow-node">score + flags<br><small>in-browser</small></div><span>→</span>
+          <div class="flow-node good">card + pledge</div>
+        </div>
+      </div>
+
+      <div class="safety-panel">
+        <div>
+          <p class="eyebrow">Trust & safety</p>
+          <h3>Practical friction against bots and abuse</h3>
+          <p class="section-note">A fundraising product is a target for fake pledges, duplicate cards, and spam. The demo implements client-side friction and documents the server-side production path.</p>
+        </div>
+        <ul class="safety-grid">
+          <li><strong>Rate limits:</strong> 10 photo analyses/hour and 5 pledges/browser/day in localStorage; production adds edge limits by IP + account.</li>
+          <li><strong>Honeypot + dwell time:</strong> hidden field and minimum 1.8s form fill; a filled bot trap silently rejects the pledge.</li>
+          <li><strong>Image hash dedupe:</strong> SHA-256 of the uploaded bytes blocks the same card from being pledged repeatedly.</li>
+          <li><strong>Input guards:</strong> MIME sniffing, 12 MB cap, pixel limit, and safe text rendering; no scraping of PetFinder.my.</li>
+          <li><strong>Payment path:</strong> demo only. Production: Stripe Payment Links, idempotency keys, Radar, and a signed webhook before a ledger entry is written.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="closing wrap">
+      <div class="closing-card">
+        <span class="sparkle" aria-hidden="true">✦</span>
+        <p class="eyebrow">PawSpark · AI Fur Good 2027</p>
+        <h2>Start with one photo.</h2>
+        <p>Every score can become a share, a pledge, or a better profile for a pet waiting for a home.</p>
+        <a class="btn btn-coral" href="#studio">Analyze a pet photo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div>
+      <a class="brand small" href="#top"><span class="brand-mark">🐾</span><span>Paw<em>Spark</em></span></a>
+      <p>Built for PetFinder.my — AI Fur Good. Data: PetFinder.my Adoption Prediction &amp; Pawpularity Kaggle datasets. Demo payments are simulated.</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.kaggle.com/competitions/petfinder-ai-fur-good" target="_blank" rel="noopener">Kaggle competition ↗</a>
+      <a href="https://github.com/ijok86037-cyber/pawspark" target="_blank" rel="noopener">GitHub repo ↗</a>
+      <a href="#model">Model card</a>
+      <a href="#impact">Cost model</a>
+    </div>
+  </footer>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="modal-close" id="checkoutClose" type="button" aria-label="Close checkout">×</button>
+      <p class="eyebrow">Demo checkout</p>
+      <h3 id="checkoutTitle">Pay a shelter pledge</h3>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+      <form id="checkoutForm" novalidate>
+        <label class="field"><span>Your name</span><input id="checkoutName" type="text" autocomplete="name" placeholder="Friend of rescues" required /></label>
+        <label class="field"><span>Email for the demo receipt</span><input id="checkoutEmail" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+        <div class="hp-field" aria-hidden="true"><label>Leave this empty<input id="checkoutHoneypot" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <p class="demo-note">No card details are collected. Clicking below simulates a Stripe test payment and writes a local demo receipt.</p>
+        <button class="btn btn-coral full" id="checkoutPay" type="submit">Pay demo amount →</button>
+        <p class="form-error" id="checkoutError" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
